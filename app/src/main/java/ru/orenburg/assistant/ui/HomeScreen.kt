@@ -52,12 +52,7 @@ fun HomeScreen(onGo: (String) -> Unit) {
         StatsCard(state)
 
         Column(Modifier.padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(11.dp)) {
-            ActionCard(
-                icon = Icons.Rounded.ReceiptLong, tint = C.Amber, tintBg = C.AmberL,
-                title = "Квитанция под контролем",
-                subtitle = "Сверка начислений, спорные строки, претензия",
-                onClick = { onGo(R_RECEIPT) }
-            )
+
             ActionCard(
                 icon = Icons.Rounded.Speed, tint = C.Blue, tintBg = C.BlueL,
                 title = "Передать показания счётчиков",
@@ -69,6 +64,12 @@ fun HomeScreen(onGo: (String) -> Unit) {
                 title = "Сообщить о проблеме ЖКХ",
                 subtitle = "Свалка, двор, крыша, отопление — обращение в УК или администрацию",
                 onClick = { onGo(R_DUMP) }
+            )
+            ActionCard(
+                icon = Icons.Rounded.ReceiptLong, tint = C.Amber, tintBg = C.AmberL,
+                title = "Квитанция под контролем",
+                subtitle = "Сверка начислений, спорные строки, претензия",
+                onClick = { onGo(R_RECEIPT) }
             )
             ActionCard(
                 icon = Icons.Rounded.Home, tint = C.Violet, tintBg = C.VioletL,
@@ -95,20 +96,20 @@ private fun GreetingCard() {
         else -> "Добрый вечер!"
     }
     Box(
-        Modifier.padding(horizontal = 16.dp).fillMaxWidth()
+        Modifier.padding(horizontal = 11.dp).fillMaxWidth()
             .clip(RoundedCornerShape(24.dp))
             .background(Brush.linearGradient(listOf(Color(0xFF2B6FF0), Color(0xFF1B56D6), Color(0xFF1545B0))))
-            .padding(horizontal = 20.dp, vertical = 20.dp)
+            .padding(horizontal = 20.dp, vertical =  10.dp)
     ) {
         Column {
             Text(hello, fontSize = 23.sp, fontWeight = FontWeight.ExtraBold, color = Color.White)
-            Spacer(Modifier.height(6.dp))
-            Text("Ваш комфорт —\nв наших руках", fontSize = 13.5.sp, color = Color.White.copy(alpha = 0.92f), lineHeight = 18.sp)
+            Spacer(Modifier.height(9.dp))
+            Text("Ваш комфорт —\nв наших руках", fontSize = 15.5.sp, color = Color.White.copy(alpha = 0.92f), lineHeight = 18.sp)
         }
         Image(
-            painter = painterResource(R.drawable.ic_launcher_foreground),
+            painter = painterResource(R.drawable.logo),
             contentDescription = null,
-            modifier = Modifier.size(120.dp).align(Alignment.BottomEnd).padding(end = 4.dp).alpha(0.20f)
+            modifier = Modifier.size(120.dp).align(Alignment.BottomEnd).padding(end = 4.dp).alpha(0.90f)
         )
     }
 }

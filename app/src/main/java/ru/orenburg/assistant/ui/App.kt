@@ -216,7 +216,7 @@ fun HeaderWithCrest(title: String) {
         horizontalArrangement = Arrangement.spacedBy(10.dp)
     ) {
         Image(
-            painter = painterResource(R.drawable.ic_crest),
+            painter = painterResource(R.drawable.logo),
             contentDescription = null,
             modifier = Modifier.size(width = 32.dp, height = 36.dp)
         )
